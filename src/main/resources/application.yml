@@ -1,0 +1,105 @@
+spring:
+  # Application name shown in logs and actuator metadata.
+  application:
+    name: employee-management-system
+
+  # Dev is the default profile so the app runs locally with H2 out of the box.
+  profiles:
+    active: dev
+
+server:
+  # HTTP port used by the embedded web server.
+  port: 8080
+  servlet:
+    # All REST, Swagger, H2, and actuator URLs start with /api.
+    context-path: /api
+
+springdoc:
+  api-docs:
+    # OpenAPI JSON document endpoint.
+    path: /v3/api-docs
+  swagger-ui:
+    # Swagger UI endpoint: /api/swagger-ui.html.
+    path: /swagger-ui.html
+    operations-sorter: method
+    tags-sorter: alpha
+
+management:
+  endpoints:
+    web:
+      exposure:
+        # Expose only low-risk actuator endpoints.
+        include: health,info
+  endpoint:
+    health:
+      # Show health details only to authorized users if security is later added.
+      show-details: when_authorized
+
+---
+spring:
+  config:
+    activate:
+      # This section is active only when the dev profile is selected.
+      on-profile: dev
+  datasource:
+    # In-memory H2 database for local development.
+    url: jdbc:h2:mem:emsdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  h2:
+    console:
+      # Browser SQL console for local development.
+      enabled: true
+      path: /h2-console
+  jpa:
+    hibernate:
+      # Recreate the schema every time the dev app starts.
+      ddl-auto: create-drop
+    open-in-view: false
+    # Print SQL in dev to make learning and debugging easier.
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+logging:
+  level:
+    # Detailed logs for application code in dev.
+    com.example.ems: DEBUG
+    # Show Hibernate SQL statements in dev.
+    org.hibernate.SQL: DEBUG
+
+---
+spring:
+  config:
+    activate:
+      # This section is active only when the prod profile is selected.
+      on-profile: prod
+  datasource:
+    # Production MySQL connection values can be supplied with environment variables.
+    url: ${MYSQL_URL:jdbc:mysql://localhost:3306/ems?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
+    username: ${MYSQL_USERNAME:ems_user}
+    password: ${MYSQL_PASSWORD:ems_password}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: ${DB_POOL_SIZE:10}
+      minimum-idle: ${DB_MIN_IDLE:2}
+  jpa:
+    hibernate:
+      # Validate that the database schema exists and matches the entities.
+      # In production, schema migrations should be handled separately.
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        # Use MySQL-specific SQL generation in production.
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: false
+
+logging:
+  level:
+    # Keep production application logging concise.
+    com.example.ems: INFO
+    # Avoid verbose SQL logging in production.
+    org.hibernate.SQL: WARN
