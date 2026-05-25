@@ -1,0 +1,71 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Global page defaults shared by every route. */
+:root {
+  color: #0f172a;
+  background: #f6f8fb;
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+/* Form controls should inherit the same font as the rest of the app. */
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+/* Standard page width and responsive spacing used by every page component. */
+.page-shell {
+  @apply mx-auto w-full max-w-7xl px-4 py-5 sm:px-6 lg:px-8;
+}
+
+/* Shared input style for text fields, selects, and textareas. */
+.input {
+  @apply w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-brand-500 focus:ring-4 focus:ring-brand-100 disabled:cursor-not-allowed disabled:bg-slate-100;
+}
+
+/* Shared label and validation styles keep forms visually consistent. */
+.label {
+  @apply text-sm font-medium text-slate-700;
+}
+
+.field-error {
+  @apply mt-1 text-sm text-red-600;
+}
+
+/* Base button styles are extended by color-specific button classes below. */
+.btn {
+  @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-60;
+}
+
+.btn-primary {
+  @apply btn bg-brand-600 text-white hover:bg-brand-700 focus:outline-none focus:ring-4 focus:ring-brand-100;
+}
+
+.btn-secondary {
+  @apply btn border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 focus:outline-none focus:ring-4 focus:ring-slate-200;
+}
+
+.btn-danger {
+  @apply btn bg-red-600 text-white hover:bg-red-700 focus:outline-none focus:ring-4 focus:ring-red-100;
+}
+
+/* Square icon buttons used in table actions, pagination, and mobile controls. */
+.icon-btn {
+  @apply inline-flex h-9 w-9 items-center justify-center rounded-md border border-slate-200 bg-white text-slate-600 transition hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900 focus:outline-none focus:ring-4 focus:ring-slate-200;
+}
